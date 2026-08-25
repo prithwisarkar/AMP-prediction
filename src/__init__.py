@@ -1,0 +1,3 @@
+# src/__init__.py
+# Makes 'src' a Python package so modules inside can be imported
+# using: from src.feature_extraction import ...

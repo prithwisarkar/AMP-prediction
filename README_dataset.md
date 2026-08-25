@@ -1,6 +1,77 @@
-# Dataset Setup Guide
+# Dataset Documentation
 
-This project requires a binary classification dataset of peptide sequences.
+## Source
+
+This project uses the publicly available **AMPlify balanced dataset**.
+
+| Field | Details |
+|---|---|
+| **Repository** | https://github.com/BirolLab/AMPlify |
+| **Authors** | Chenkai Li, Mehdi Rahimian, Jens Langner, Inanc Birol |
+| **License** | GNU General Public License v3.0 |
+| **Paper** | Li C. et al. (2022) *AMPlify: attentive deep learning model for discovery of novel antimicrobial peptides effective against WHO priority pathogens.* BMC Genomics 23, 77. https://doi.org/10.1186/s12864-022-08310-4 |
+
+> **Important**: We use **only the dataset** from AMPlify. We do NOT use
+> the AMPlify deep-learning model. Our project uses classical ML:
+> Logistic Regression, Random Forest, and SVM.
+
+---
+
+## Source FASTA Files Used
+
+The four files downloaded are from the `data/` folder of the AMPlify repository:
+
+| File | Label | Description |
+|---|---|---|
+| `AMPlify_AMP_train_common.fa` | `1` (AMP) | AMP sequences, training split |
+| `AMPlify_AMP_test_common.fa` | `1` (AMP) | AMP sequences, test split |
+| `AMPlify_non_AMP_train_balanced.fa` | `0` (Non-AMP) | Non-AMP sequences, training split (balanced) |
+| `AMPlify_non_AMP_test_balanced.fa` | `0` (Non-AMP) | Non-AMP sequences, test split (balanced) |
+
+### Why not the imbalanced files?
+
+The AMPlify repository also provides `AMPlify_non_AMP_train_imbalanced.fa` and
+`AMPlify_non_AMP_test_imbalanced.fa`. These are intentionally excluded because:
+
+- They contain far more non-AMP sequences than AMP sequences.
+- Training on imbalanced data causes the classifier to be biased toward predicting
+  "non-AMP" for almost everything, as that is the path to high raw accuracy.
+- The balanced files give an approximately equal number of examples from each class,
+  which is the correct starting point for Logistic Regression, Random Forest, and SVM.
+
+---
+
+## Output Format
+
+All four FASTA files are merged and saved as:
+
+```
+data/raw/amp_dataset.csv
+```
+
+With exactly two columns:
+
+| Column | Type | Description |
+|---|---|---|
+| `sequence` | string | Peptide amino acid sequence (uppercase, standard letters only) |
+| `label` | int | `1` = AMP, `0` = Non-AMP |
+
+---
+
+## How to Reproduce
+
+Run the download script from the project root:
+
+```bash
+python src/download_dataset.py
+```
+
+Then run preprocessing and feature extraction:
+
+```bash
+python src/preprocess.py
+python src/features.py
+```
 
 ## Required Format
 
